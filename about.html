@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us — thinkBRIGHT Academy</title>
+    <meta name="description"
+        content="Learn about thinkBRIGHT Academy's mission, values and story — a skills-based daycare centre for children aged 6–12 in Putra Heights, Subang Jaya." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* Mission Section */
+        .mission-section {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .mission-visual {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .mission-img-box {
+            background: linear-gradient(135deg, var(--dark), #1E0A3C);
+            border-radius: var(--radius-lg);
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-img-box img {
+            width: 160px;
+            margin: 0 auto 24px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .mission-quote {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mission-quote em {
+            color: var(--yellow);
+            font-style: normal;
+        }
+
+        .mission-badge-float {
+            position: absolute;
+            background: var(--white);
+            border-radius: 16px;
+            padding: 14px 20px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mission-badge-float.m1 {
+            top: -16px;
+            right: -16px;
+            animation: floatShape 4s ease-in-out infinite;
+        }
+
+        .mission-badge-float.m2 {
+            bottom: -16px;
+            left: -16px;
+            animation: floatShape 5s ease-in-out 1.5s infinite;
+        }
+
+        .mbf-icon {
+            font-size: 1.8rem;
+        }
+
+        .mbf-label {
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--dark);
+        }
+
+        .mbf-sub {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        /* Values */
+        .values-section {
+            padding: 100px 0;
+            background: var(--light);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .value-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            border-top: 5px solid;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .value-card.vc1 {
+            border-top-color: var(--orange);
+        }
+
+        .value-card.vc2 {
+            border-top-color: var(--purple);
+        }
+
+        .value-card.vc3 {
+            border-top-color: var(--green);
+        }
+
+        .value-card.vc4 {
+            border-top-color: var(--yellow);
+        }
+
+        .value-card.vc5 {
+            border-top-color: var(--orange-l);
+        }
+
+        .value-card.vc6 {
+            border-top-color: var(--purple-l);
+        }
+
+        .value-num {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            opacity: 0.08;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .vc1 .value-num {
+            color: var(--orange);
+        }
+
+        .vc2 .value-num {
+            color: var(--purple);
+        }
+
+        .vc3 .value-num {
+            color: var(--green);
+        }
+
+        .vc4 .value-num {
+            color: var(--yellow);
+        }
+
+        .vc5 .value-num {
+            color: var(--orange-l);
+        }
+
+        .vc6 .value-num {
+            color: var(--purple-l);
+        }
+
+        .value-icon {
+            font-size: 2rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .value-title {
+            font-weight: 800;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+        }
+
+        .value-desc {
+            font-size: 0.88rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Team */
+        .team-section {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .team-avatar {
+            width: 100%;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .ta-orange {
+            background: linear-gradient(135deg, var(--orange), var(--orange-l));
+        }
+
+        .ta-purple {
+            background: linear-gradient(135deg, var(--purple), var(--purple-l));
+        }
+
+        .ta-green {
+            background: linear-gradient(135deg, var(--green), var(--green-l));
+        }
+
+        .team-body {
+            padding: 24px;
+        }
+
+        .team-name {
+            font-weight: 900;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .team-role {
+            font-size: 0.82rem;
+            color: var(--orange);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 10px;
+        }
+
+        .team-bio {
+            font-size: 0.85rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Comparison */
+        .compare-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--dark), #1E0A3C);
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 24px;
+        }
+
+        .cmp-card {
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+        }
+
+        .cmp-card.them {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cmp-card.us {
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.2), rgba(123, 47, 190, 0.2));
+            border: 2px solid var(--orange);
+        }
+
+        .cmp-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+
+        .cmp-subtitle {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 24px;
+        }
+
+        .cmp-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 0.88rem;
+        }
+
+        .cmp-feature:last-child {
+            border-bottom: none;
+        }
+
+        .cmp-yes {
+            color: #4ade80;
+        }
+
+        .cmp-no {
+            color: #f87171;
+        }
+
+        .cmp-feature-label {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .cmp-badge {
+            background: var(--orange);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        @media(max-width:900px) {
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:600px) {
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo"><img src="logo.png" alt="thinkBRIGHT Academy" /></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About Us</a>
+                <a href="programmes.html">Programmes</a>
+                <a href="centres.html">Centres</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html" class="nav-cta">Enrol Now</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" id="closeMenu">&times;</span>
+        <a href="index.html">Home</a><a href="about.html">About Us</a>
+        <a href="programmes.html">Programmes</a><a href="centres.html">Centres</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html" class="btn btn-primary">Enrol Now</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="container" style="position:relative;z-index:2">
+            <div class="section-badge" style="margin:0 auto 16px;display:table">About thinkBRIGHT</div>
+            <h1 class="page-hero-title">Our Story &amp; <span style="color:var(--orange)">Mission</span></h1>
+            <p class="page-hero-sub">We believe every afternoon is an opportunity — to learn, grow and become.</p>
+            <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span
+                    style="color:rgba(255,255,255,0.6)">About Us</span></div>
+        </div>
+    </section>
+
+    <!-- MISSION -->
+    <section class="mission-section">
+        <div class="container">
+            <div class="mission-grid">
+                <div style="position:relative">
+                    <div class="mission-badge-float m1">
+                        <div class="mbf-icon">🏅</div>
+                        <div>
+                            <div class="mbf-label">7+ Years</div>
+                            <div class="mbf-sub">Of Excellence</div>
+                        </div>
+                    </div>
+                    <div class="mission-img-box">
+                        <div class="shape shape-1" style="width:200px;height:200px;opacity:0.3"></div>
+                        <img src="logo.png" alt="thinkBRIGHT Academy" />
+                        <p class="mission-quote">"To shape confident children who can manage both their <em>studies</em>
+                            and <em>themselves</em>."</p>
+                    </div>
+                    <div class="mission-badge-float m2">
+                        <div class="mbf-icon">👦</div>
+                        <div>
+                            <div class="mbf-label">Ages 6–12</div>
+                            <div class="mbf-sub">All Year Round</div>
+                        </div>
+                    </div>
+                </div>
+                <div data-aos>
+                    <div class="section-badge">Our Mission</div>
+                    <h2 class="section-title">More Than <span>After-School Care</span></h2>
+                    <p class="section-sub" style="max-width:100%">thinkBRIGHT Academy was founded on a simple but
+                        powerful belief: children deserve structured, purposeful afternoons — not passive waiting time.
+                    </p>
+                    <br>
+                    <p style="color:var(--gray);font-size:0.95rem;line-height:1.9;margin-bottom:24px">We specialise in
+                        <strong>self-disciplined homework coaching</strong> — guiding students to plan, organise and
+                        complete their work independently with clarity and confidence. At thinkBRIGHT, afternoons are
+                        structured learning sessions designed to build the habits that last a lifetime.</p>
+                    <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:32px">
+                        <div
+                            style="display:flex;align-items:center;gap:14px;background:rgba(255,107,0,0.06);border-radius:12px;padding:14px 20px">
+                            <span style="font-size:1.4rem">📚</span>
+                            <span style="font-size:0.9rem;font-weight:700">Independent study habits built from day
+                                one</span>
+                        </div>
+                        <div
+                            style="display:flex;align-items:center;gap:14px;background:rgba(123,47,190,0.06);border-radius:12px;padding:14px 20px">
+                            <span style="font-size:1.4rem">🧠</span>
+                            <span style="font-size:0.9rem;font-weight:700">Step-by-step thinking and problem-solving
+                                skills</span>
+                        </div>
+                        <div
+                            style="display:flex;align-items:center;gap:14px;background:rgba(140,198,63,0.06);border-radius:12px;padding:14px 20px">
+                            <span style="font-size:1.4rem">💬</span>
+                            <span style="font-size:0.9rem;font-weight:700">Social-emotional awareness and positive peer
+                                interaction</span>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="btn btn-primary"><i class="fas fa-rocket"></i> Enrol Your Child</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-strip">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item" data-aos><span class="stat-number" data-count="200">0+</span><span
+                        class="stat-label">Happy Families</span></div>
+                <div class="stat-item" data-aos><span class="stat-number" data-count="98">0</span><span
+                        class="stat-label">% Academic Improvement</span></div>
+                <div class="stat-item" data-aos><span class="stat-number" data-count="5">0</span><span
+                        class="stat-label">Core Programmes</span></div>
+                <div class="stat-item" data-aos><span class="stat-number" data-count="7">0</span><span
+                        class="stat-label">Years of Excellence</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge purple">Core Values</div>
+                <h2 class="section-title">What We Stand <span class="purple">For</span></h2>
+                <p class="section-sub">Six pillars that guide everything we do at thinkBRIGHT Academy.</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card vc1" data-aos>
+                    <div class="value-num">01</div>
+                    <span class="value-icon">📚</span>
+                    <div class="value-title">Independence</div>
+                    <p class="value-desc">We coach, not carry. Every strategy we use teaches children to plan and
+                        complete their own work.</p>
+                </div>
+                <div class="value-card vc2" data-aos>
+                    <div class="value-num">02</div>
+                    <span class="value-icon">🧠</span>
+                    <div class="value-title">Critical Thinking</div>
+                    <p class="value-desc">We develop step-by-step reasoning so students approach any problem with
+                        clarity and logic.</p>
+                </div>
+                <div class="value-card vc3" data-aos>
+                    <div class="value-num">03</div>
+                    <span class="value-icon">💬</span>
+                    <div class="value-title">Emotional Awareness</div>
+                    <p class="value-desc">Social-emotional learning is woven into every day — because resilient minds
+                        build better futures.</p>
+                </div>
+                <div class="value-card vc4" data-aos>
+                    <div class="value-num">04</div>
+                    <span class="value-icon">⏱️</span>
+                    <div class="value-title">Responsibility</div>
+                    <p class="value-desc">Time management and personal accountability are practised daily, not just
+                        taught in theory.</p>
+                </div>
+                <div class="value-card vc5" data-aos>
+                    <div class="value-num">05</div>
+                    <span class="value-icon">🤝</span>
+                    <div class="value-title">Community</div>
+                    <p class="value-desc">We cultivate warm, safe peer communities where every child feels seen, valued
+                        and supported.</p>
+                </div>
+                <div class="value-card vc6" data-aos>
+                    <div class="value-num">06</div>
+                    <span class="value-icon">⭐</span>
+                    <div class="value-title">Excellence</div>
+                    <p class="value-desc">We hold high expectations for every student — delivered with warmth, patience
+                        and genuine care.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge green">Our Team</div>
+                <h2 class="section-title">The <span>People</span> Behind thinkBRIGHT</h2>
+                <p class="section-sub">Passionate educators dedicated to growing every child's potential, every single
+                    afternoon.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card" data-aos>
+                    <div class="team-avatar ta-orange">👩‍🏫</div>
+                    <div class="team-body">
+                        <div class="team-name">Cik Aina Sofiya</div>
+                        <div class="team-role">Founder &amp; Lead Educator</div>
+                        <p class="team-bio">With 10+ years in primary education and a passion for structured learning,
+                            Aina founded thinkBRIGHT to give every child a confident, purposeful afternoon.</p>
+                    </div>
+                </div>
+                <div class="team-card" data-aos>
+                    <div class="team-avatar ta-purple">👨‍🏫</div>
+                    <div class="team-body">
+                        <div class="team-name">Encik Razif Zulkifli</div>
+                        <div class="team-role">Academic Programme Director</div>
+                        <p class="team-bio">Razif designs all tuition curricula and homework frameworks, ensuring every
+                            session aligns precisely with the Malaysian national school syllabus.</p>
+                    </div>
+                </div>
+                <div class="team-card" data-aos>
+                    <div class="team-avatar ta-green">👩‍💼</div>
+                    <div class="team-body">
+                        <div class="team-name">Puan Nurul Huda</div>
+                        <div class="team-role">SEL Programme Lead</div>
+                        <p class="team-bio">A certified counsellor with a special focus on social-emotional learning,
+                            Nurul leads all peer interaction, resilience and mindfulness sessions at thinkBRIGHT.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW WE COMPARE -->
+    <section class="compare-section">
+        <div class="container">
+            <div class="section-header" style="margin-bottom:50px">
+                <div class="section-badge"
+                    style="background:rgba(255,215,0,0.1);border-color:rgba(255,215,0,0.25);color:var(--yellow)">
+                    Comparison</div>
+                <h2 class="section-title" style="color:var(--white)">thinkBRIGHT vs <span>The Rest</span></h2>
+            </div>
+            <div class="compare-grid">
+                <div class="cmp-card them">
+                    <div class="cmp-title">Thrive Student Care</div>
+                    <div class="cmp-subtitle">Standard student care</div>
+                    <div class="cmp-feature"><i class="fas fa-times cmp-no"></i> <span
+                            class="cmp-feature-label">Self-discipline homework coaching</span></div>
+                    <div class="cmp-feature"><i class="fas fa-check cmp-yes"></i> <span class="cmp-feature-label">Basic
+                            homework supervision</span></div>
+                    <div class="cmp-feature"><i class="fas fa-times cmp-no"></i> <span
+                            class="cmp-feature-label">Social-emotional learning</span></div>
+                    <div class="cmp-feature"><i class="fas fa-times cmp-no"></i> <span
+                            class="cmp-feature-label">Step-by-step thinking methodology</span></div>
+                    <div class="cmp-feature"><i class="fas fa-check cmp-yes"></i> <span
+                            class="cmp-feature-label">After-school supervision</span></div>
+                </div>
+                <div class="cmp-card us">
+                    <div class="cmp-badge">⭐ Best Choice</div>
+                    <div class="cmp-title">thinkBRIGHT Academy</div>
+                    <div class="cmp-subtitle">Skills-based daycare &amp; tuition</div>
+                    <div class="cmp-feature"><i class="fas fa-check cmp-yes"></i> <span
+                            class="cmp-feature-label">Self-discipline homework coaching</span></div>
+                    <div class="cmp-feature"><i class="fas fa-check cmp-yes"></i> <span
+                            class="cmp-feature-label">Academic tuition (BM/Eng/Math/Sci)</span></div>
+                    <div class="cmp-feature"><i class="fas fa-check cmp-yes"></i> <span
+                            class="cmp-feature-label">Social-emotional learning</span></div>
+                    <div class="cmp-feature"><i class="fas fa-check cmp-yes"></i> <span
+                            class="cmp-feature-label">Step-by-step thinking methodology</span></div>
+                    <div class="cmp-feature"><i class="fas fa-check cmp-yes"></i> <span
+                            class="cmp-feature-label">Holiday camps &amp; enrichment</span></div>
+                </div>
+                <div class="cmp-card them">
+                    <div class="cmp-title">MindSpace Student Care</div>
+                    <div class="cmp-subtitle">Standard tuition centre</div>
+                    <div class="cmp-feature"><i class="fas fa-times cmp-no"></i> <span
+                            class="cmp-feature-label">Self-discipline homework coaching</span></div>
+                    <div class="cmp-feature"><i class="fas fa-check cmp-yes"></i> <span
+                            class="cmp-feature-label">Academic tuition</span></div>
+                    <div class="cmp-feature"><i class="fas fa-times cmp-no"></i> <span
+                            class="cmp-feature-label">Social-emotional learning</span></div>
+                    <div class="cmp-feature"><i class="fas fa-times cmp-no"></i> <span class="cmp-feature-label">Holiday
+                            camps</span></div>
+                    <div class="cmp-feature"><i class="fas fa-check cmp-yes"></i> <span
+                            class="cmp-feature-label">Subject tuition support</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo"><img src="logo.png" alt="thinkBRIGHT Academy" /></div>
+                    <p class="footer-desc">A skills-based daycare centre for children aged 6–12, building independent,
+                        resilient and emotionally aware learners every afternoon.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/601156552771" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:thinkbrightspace@gmail.com"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i> Home</a>
+                        </li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i> About
+                                Us</a></li>
+                        <li><a href="programmes.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Programmes</a></li>
+                        <li><a href="centres.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Centres</a></li>
+                        <li><a href="blog.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i> Blog</a>
+                        </li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Programmes</h4>
+                    <ul>
+                        <li><a href="programmes.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Homework Coaching</a></li>
+                        <li><a href="programmes.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Academic Tuition</a></li>
+                        <li><a href="programmes.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                SEL</a></li>
+                        <li><a href="programmes.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Holiday Camps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact-item"><span><i class="fab fa-whatsapp"></i></span><span>011-5655
+                            2771</span></div>
+                    <div class="footer-contact-item"><span><i
+                                class="fas fa-envelope"></i></span><span>thinkbrightspace@gmail.com</span></div>
+                    <div class="footer-contact-item"><span><i class="fas fa-map-marker-alt"></i></span><span>18-1 &amp;
+                            18-2 Jalan Putra Mahkota 7/8E, Putra Heights 47650</span></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 <span>thinkBRIGHT Academy</span>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('hamburger').addEventListener('click', () => { document.getElementById('mobileMenu').classList.add('open'); document.body.style.overflow = 'hidden'; });
+        document.getElementById('closeMenu').addEventListener('click', () => { document.getElementById('mobileMenu').classList.remove('open'); document.body.style.overflow = ''; });
+        const aosEls = document.querySelectorAll('[data-aos]');
+        const obs = new IntersectionObserver((entries) => { entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('aos-animate'), i * 80); obs.unobserve(e.target); } }); }, { threshold: 0.12 });
+        aosEls.forEach(el => obs.observe(el));
+        function animateCount(el) { const t = parseInt(el.dataset.count); const dur = 1800; const step = t / (dur / 16); let c = 0; const timer = setInterval(() => { c += step; if (c >= t) { c = t; clearInterval(timer); } el.textContent = Math.floor(c) + (el.dataset.count === '98' ? '%' : '+'); }, 16); }
+        const sObs = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('[data-count]').forEach(animateCount); sObs.unobserve(e.target); } }); }, { threshold: 0.3 });
+        const ss = document.querySelector('.stats-strip'); if (ss) sObs.observe(ss);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Programmes — thinkBRIGHT Academy</title>
+    <meta name="description"
+        content="Explore thinkBRIGHT Academy's full range of structured programmes: homework coaching, academic tuition, social-emotional learning, after-school care and holiday camps." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        .prog-full-section {
+            padding: 80px 0;
+        }
+
+        .prog-full-section:nth-child(odd) {
+            background: var(--white);
+        }
+
+        .prog-full-section:nth-child(even) {
+            background: var(--light);
+        }
+
+        .prog-full-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .prog-full-grid.reverse {
+            direction: rtl;
+        }
+
+        .prog-full-grid.reverse>* {
+            direction: ltr;
+        }
+
+        .prog-visual {
+            border-radius: var(--radius-lg);
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pv-orange {
+            background: linear-gradient(135deg, rgba(255, 107, 0, 0.12), rgba(255, 107, 0, 0.04));
+            border: 2px solid rgba(255, 107, 0, 0.2);
+        }
+
+        .pv-purple {
+            background: linear-gradient(135deg, rgba(123, 47, 190, 0.12), rgba(123, 47, 190, 0.04));
+            border: 2px solid rgba(123, 47, 190, 0.2);
+        }
+
+        .pv-green {
+            background: linear-gradient(135deg, rgba(140, 198, 63, 0.12), rgba(140, 198, 63, 0.04));
+            border: 2px solid rgba(140, 198, 63, 0.2);
+        }
+
+        .pv-yellow {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 215, 0, 0.04));
+            border: 2px solid rgba(255, 215, 0, 0.25);
+        }
+
+        .pv-dark {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(14, 14, 36, 0.95));
+            border: 2px solid rgba(255, 107, 0, 0.2);
+        }
+
+        .prog-visual-icon {
+            font-size: 6rem;
+            display: block;
+            margin-bottom: 20px;
+            animation: floatShape 4s ease-in-out infinite;
+        }
+
+        .prog-visual-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .pv-orange .prog-visual-title {
+            color: var(--orange);
+        }
+
+        .pv-purple .prog-visual-title {
+            color: var(--purple);
+        }
+
+        .pv-green .prog-visual-title {
+            color: var(--green);
+        }
+
+        .pv-yellow .prog-visual-title {
+            color: #E6A800;
+        }
+
+        .pv-dark .prog-visual-title {
+            color: var(--white);
+        }
+
+        .prog-visual-sub {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 6px;
+        }
+
+        .pv-dark .prog-visual-sub {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .prog-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+
+        .prog-pill {
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .pp-orange {
+            background: rgba(255, 107, 0, 0.12);
+            color: var(--orange);
+        }
+
+        .pp-purple {
+            background: rgba(123, 47, 190, 0.12);
+            color: var(--purple);
+        }
+
+        .pp-green {
+            background: rgba(140, 198, 63, 0.12);
+            color: var(--green);
+        }
+
+        .pp-yellow {
+            background: rgba(255, 215, 0, 0.15);
+            color: #E6A800;
+        }
+
+        .pp-white {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .prog-content .prog-features {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 24px 0;
+        }
+
+        .prog-content .prog-feat {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: var(--light);
+            border-radius: 12px;
+            padding: 14px 18px;
+            transition: var(--transition);
+        }
+
+        .prog-content .prog-feat:hover {
+            transform: translateX(6px);
+            box-shadow: var(--shadow);
+        }
+
+        .prog-feat-icon {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .prog-feat-text strong {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .prog-feat-text span {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        /* Age Badge */
+        .age-band {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 215, 0, 0.12);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: #B8860B;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        /* Schedule */
+        .schedule-section {
+            padding: 80px 0;
+            background: var(--dark);
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .schedule-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+            padding: 28px 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+        }
+
+        .schedule-card:hover {
+            background: rgba(255, 107, 0, 0.12);
+            border-color: var(--orange);
+            transform: translateY(-6px);
+        }
+
+        .sched-day {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .sched-time {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .sched-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sched-item {
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 8px;
+            padding: 8px;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .sched-item.orange {
+            background: rgba(255, 107, 0, 0.2);
+            color: var(--orange-l);
+        }
+
+        .sched-item.purple {
+            background: rgba(123, 47, 190, 0.2);
+            color: var(--purple-l);
+        }
+
+        .sched-item.green {
+            background: rgba(140, 198, 63, 0.2);
+            color: var(--green-l);
+        }
+
+        @media(max-width:900px) {
+            .prog-full-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .prog-full-grid.reverse {
+                direction: ltr;
+            }
+
+            .schedule-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:480px) {
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo"><img src="logo.png" alt="thinkBRIGHT Academy" /></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="programmes.html" class="active">Programmes</a>
+                <a href="centres.html">Centres</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html" class="nav-cta">Enrol Now</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" id="closeMenu">&times;</span>
+        <a href="index.html">Home</a><a href="about.html">About Us</a>
+        <a href="programmes.html">Programmes</a><a href="centres.html">Centres</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html" class="btn btn-primary">Enrol Now</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="container" style="position:relative;z-index:2">
+            <div class="section-badge" style="display:table;margin:0 auto 16px">Our Programmes</div>
+            <h1 class="page-hero-title">Structured Sessions <span style="color:var(--orange)">Built to Inspire</span>
+            </h1>
+            <p class="page-hero-sub">Every programme is purposeful, evidence-based and designed around your child's real
+                daily needs.</p>
+            <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span
+                    style="color:rgba(255,255,255,0.6)">Programmes</span></div>
+        </div>
+    </section>
+
+    <!-- PROGRAMME 1: HOMEWORK COACHING -->
+    <section class="prog-full-section">
+        <div class="container">
+            <div class="prog-full-grid">
+                <div class="prog-visual pv-orange" data-aos>
+                    <span class="prog-visual-icon">📖</span>
+                    <div class="prog-visual-title">Homework Coaching</div>
+                    <div class="prog-visual-sub">Daily · Mon–Fri · 2:00–4:00 PM</div>
+                    <div class="prog-pills">
+                        <span class="prog-pill pp-orange">Planning</span>
+                        <span class="prog-pill pp-orange">Organisation</span>
+                        <span class="prog-pill pp-orange">Self-Check</span>
+                    </div>
+                </div>
+                <div class="prog-content" data-aos>
+                    <div class="age-band"><i class="fas fa-child"></i> Ages 6–12 · All Levels</div>
+                    <div class="section-badge">Programme 01</div>
+                    <h2 class="section-title"><span>Homework</span> Coaching</h2>
+                    <p class="section-sub" style="max-width:100%">The heart of our centre. Every student learns how to
+                        plan, organise and complete their work independently, building real self-discipline — not
+                        dependence on adults.</p>
+                    <div class="prog-features">
+                        <div class="prog-feat">
+                            <span class="prog-feat-icon">🗓️</span>
+                            <div class="prog-feat-text"><strong>Daily Study Planning</strong><span>Children create their
+                                    own homework schedule at the start of each session.</span></div>
+                        </div>
+                        <div class="prog-feat">
+                            <span class="prog-feat-icon">🎯</span>
+                            <div class="prog-feat-text"><strong>Guided Independent Work</strong><span>Coaches guide
+                                    thinking without doing the work for the student — building real capability.</span>
+                            </div>
+                        </div>
+                        <div class="prog-feat">
+                            <span class="prog-feat-icon">✅</span>
+                            <div class="prog-feat-text"><strong>Self-Check Routine</strong><span>Students review and
+                                    verify their own work before submitting — developing quality awareness.</span></div>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="btn btn-primary"><i class="fas fa-rocket"></i> Enrol Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMME 2: ACADEMIC TUITION -->
+    <section class="prog-full-section">
+        <div class="container">
+            <div class="prog-full-grid reverse">
+                <div class="prog-visual pv-purple" data-aos>
+                    <span class="prog-visual-icon">🎓</span>
+                    <div class="prog-visual-title">Academic Tuition</div>
+                    <div class="prog-visual-sub">Weekly · Syllabus-Aligned</div>
+                    <div class="prog-pills">
+                        <span class="prog-pill pp-purple">BM</span>
+                        <span class="prog-pill pp-purple">English</span>
+                        <span class="prog-pill pp-purple">Mathematics</span>
+                        <span class="prog-pill pp-purple">Science</span>
+                    </div>
+                </div>
+                <div class="prog-content" data-aos>
+                    <div class="age-band"><i class="fas fa-book"></i> Year 1–Year 6 · KSSR Aligned</div>
+                    <div class="section-badge purple">Programme 02</div>
+                    <h2 class="section-title"><span class="purple">Academic</span> Tuition</h2>
+                    <p class="section-sub" style="max-width:100%">Structured tuition support directly aligned with the
+                        Malaysian national school syllabus — reinforcing what students learn in class with clarity and
+                        step-by-step methodology.</p>
+                    <div class="prog-features">
+                        <div class="prog-feat">
+                            <span class="prog-feat-icon">📐</span>
+                            <div class="prog-feat-text"><strong>Mathematics &amp; Science</strong><span>Step-by-step
+                                    problem solving with visual concepts and real-world application.</span></div>
+                        </div>
+                        <div class="prog-feat">
+                            <span class="prog-feat-icon">📝</span>
+                            <div class="prog-feat-text"><strong>Bahasa Malaysia &amp; English</strong><span>Reading
+                                    comprehension, essay writing, grammar and vocabulary development.</span></div>
+                        </div>
+                        <div class="prog-feat">
+                            <span class="prog-feat-icon">📊</span>
+                            <div class="prog-feat-text"><strong>Progress Tracking</strong><span>Monthly assessments and
+                                    parent reports so you always know how your child is progressing.</span></div>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="btn btn-purple"><i class="fas fa-rocket"></i> Enrol Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMME 3: SEL -->
+    <section class="prog-full-section">
+        <div class="container">
+            <div class="prog-full-grid">
+                <div class="prog-visual pv-green" data-aos>
+                    <span class="prog-visual-icon">🤝</span>
+                    <div class="prog-visual-title">Social-Emotional Learning</div>
+                    <div class="prog-visual-sub">Weekly Sessions · Integrated Daily</div>
+                    <div class="prog-pills">
+                        <span class="prog-pill pp-green">Resilience</span>
+                        <span class="prog-pill pp-green">Empathy</span>
+                        <span class="prog-pill pp-green">Self-Awareness</span>
+                    </div>
+                </div>
+                <div class="prog-content" data-aos>
+                    <div class="age-band"><i class="fas fa-heart"></i> All Ages · Embedded Daily</div>
+                    <div class="section-badge green">Programme 03</div>
+                    <h2 class="section-title"><span style="color:var(--green)">Social-Emotional</span> Learning</h2>
+                    <p class="section-sub" style="max-width:100%">Academic success alone isn't enough. We develop
+                        children who are emotionally intelligent, resilient and positive contributors to their
+                        communities.</p>
+                    <div class="prog-features">
+                        <div class="prog-feat">
+                            <span class="prog-feat-icon">💬</span>
+                            <div class="prog-feat-text"><strong>Peer Interaction Sessions</strong><span>Structured group
+                                    activities that build communication, empathy and teamwork naturally.</span></div>
+                        </div>
+                        <div class="prog-feat">
+                            <span class="prog-feat-icon">🌟</span>
+                            <div class="prog-feat-text"><strong>Resilience Building</strong><span>Children learn to
+                                    handle frustration, setbacks and challenges with a growth mindset.</span></div>
+                        </div>
+                        <div class="prog-feat">
+                            <span class="prog-feat-icon">🧘</span>
+                            <div class="prog-feat-text"><strong>Mindfulness &amp; Self-Regulation</strong><span>Simple
+                                    mindfulness tools help children manage emotions and improve focus.</span></div>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="btn btn-green"><i class="fas fa-rocket"></i> Enrol Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMME 4: HOLIDAY CAMPS -->
+    <section class="prog-full-section">
+        <div class="container">
+            <div class="prog-full-grid reverse">
+                <div class="prog-visual pv-yellow" data-aos>
+                    <span class="prog-visual-icon">🏕️</span>
+                    <div class="prog-visual-title">Holiday Camps</div>
+                    <div class="prog-visual-sub">School Holidays · Full Day Available</div>
+                    <div class="prog-pills">
+                        <span class="prog-pill pp-yellow">STEM</span>
+                        <span class="prog-pill pp-yellow">Creative Arts</span>
+                        <span class="prog-pill pp-yellow">Team Challenges</span>
+                    </div>
+                </div>
+                <div class="prog-content" data-aos>
+                    <div class="age-band"><i class="fas fa-calendar"></i> School Holiday Programmes</div>
+                    <div class="section-badge"
+                        style="background:rgba(255,215,0,0.1);border-color:rgba(255,215,0,0.25);color:#B8860B">Programme
+                        04</div>
+                    <h2 class="section-title"><span style="color:#E6A800">Holiday</span> Camps</h2>
+                    <p class="section-sub" style="max-width:100%">School holidays don't have to mean unstructured screen
+                        time. Our holiday camps keep children engaged, creative and growing — all while having a
+                        brilliant time.</p>
+                    <div class="prog-features">
+                        <div class="prog-feat">
+                            <span class="prog-feat-icon">🔬</span>
+                            <div class="prog-feat-text"><strong>STEM Exploration</strong><span>Hands-on science
+                                    experiments, coding introductions and creative engineering challenges.</span></div>
+                        </div>
+                        <div class="prog-feat">
+                            <span class="prog-feat-icon">🎨</span>
+                            <div class="prog-feat-text"><strong>Creative Arts &amp; Crafts</strong><span>Projects that
+                                    develop fine motor skills, imagination and self-expression.</span></div>
+                        </div>
+                        <div class="prog-feat">
+                            <span class="prog-feat-icon">🏆</span>
+                            <div class="prog-feat-text"><strong>Team Challenge Programmes</strong><span>Collaborative
+                                    quests that build leadership, communication and problem-solving under fun
+                                    pressure.</span></div>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="btn"
+                        style="background:linear-gradient(135deg,#E6A800,#FFD700);color:#fff;padding:14px 32px;border-radius:50px;font-weight:800;display:inline-flex;align-items:center;gap:8px;transition:var(--transition);"><i
+                            class="fas fa-rocket"></i> Enquire Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DAILY SCHEDULE -->
+    <section class="schedule-section">
+        <div class="container">
+            <div class="section-header" style="margin-bottom:50px">
+                <div class="section-badge"
+                    style="background:rgba(255,215,0,0.1);border-color:rgba(255,215,0,0.25);color:var(--yellow)"><i
+                        class="fas fa-clock"></i> Daily Schedule</div>
+                <h2 class="section-title" style="color:var(--white)">A Typical <span>Afternoon</span></h2>
+            </div>
+            <div class="schedule-grid">
+                <div class="schedule-card" data-aos>
+                    <div class="sched-day">Monday</div>
+                    <div class="sched-time">2:00–6:00 PM</div>
+                    <div class="sched-items">
+                        <div class="sched-item orange">Homework Coaching</div>
+                        <div class="sched-item purple">BM Tuition</div>
+                        <div class="sched-item">Free Reading</div>
+                    </div>
+                </div>
+                <div class="schedule-card" data-aos>
+                    <div class="sched-day">Tuesday</div>
+                    <div class="sched-time">2:00–6:00 PM</div>
+                    <div class="sched-items">
+                        <div class="sched-item orange">Homework Coaching</div>
+                        <div class="sched-item purple">Mathematics</div>
+                        <div class="sched-item green">SEL Session</div>
+                    </div>
+                </div>
+                <div class="schedule-card" data-aos>
+                    <div class="sched-day">Wednesday</div>
+                    <div class="sched-time">2:00–6:00 PM</div>
+                    <div class="sched-items">
+                        <div class="sched-item orange">Homework Coaching</div>
+                        <div class="sched-item purple">English</div>
+                        <div class="sched-item">Creative Arts</div>
+                    </div>
+                </div>
+                <div class="schedule-card" data-aos>
+                    <div class="sched-day">Thursday</div>
+                    <div class="sched-time">2:00–6:00 PM</div>
+                    <div class="sched-items">
+                        <div class="sched-item orange">Homework Coaching</div>
+                        <div class="sched-item purple">Science</div>
+                        <div class="sched-item green">Mindfulness</div>
+                    </div>
+                </div>
+                <div class="schedule-card" data-aos>
+                    <div class="sched-day">Friday</div>
+                    <div class="sched-time">2:00–6:00 PM</div>
+                    <div class="sched-items">
+                        <div class="sched-item orange">Homework Coaching</div>
+                        <div class="sched-item green">Peer Interaction</div>
+                        <div class="sched-item">Group Games</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo"><img src="logo.png" alt="thinkBRIGHT Academy" /></div>
+                    <p class="footer-desc">A skills-based daycare centre for children aged 6–12, building independent,
+                        resilient and emotionally aware learners every afternoon.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/601156552771" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:thinkbrightspace@gmail.com"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i> Home</a>
+                        </li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i> About
+                                Us</a></li>
+                        <li><a href="programmes.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Programmes</a></li>
+                        <li><a href="centres.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Centres</a></li>
+                        <li><a href="blog.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i> Blog</a>
+                        </li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Programmes</h4>
+                    <ul>
+                        <li><a href="programmes.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Homework Coaching</a></li>
+                        <li><a href="programmes.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Academic Tuition</a></li>
+                        <li><a href="programmes.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                SEL</a></li>
+                        <li><a href="programmes.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Holiday Camps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact-item"><span><i class="fab fa-whatsapp"></i></span><span>011-5655
+                            2771</span></div>
+                    <div class="footer-contact-item"><span><i
+                                class="fas fa-envelope"></i></span><span>thinkbrightspace@gmail.com</span></div>
+                    <div class="footer-contact-item"><span><i class="fas fa-map-marker-alt"></i></span><span>18-1 &amp;
+                            18-2 Jalan Putra Mahkota 7/8E, Putra Heights</span></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 <span>thinkBRIGHT Academy</span>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('hamburger').addEventListener('click', () => { document.getElementById('mobileMenu').classList.add('open'); document.body.style.overflow = 'hidden'; });
+        document.getElementById('closeMenu').addEventListener('click', () => { document.getElementById('mobileMenu').classList.remove('open'); document.body.style.overflow = ''; });
+        const aosEls = document.querySelectorAll('[data-aos]');
+        const obs = new IntersectionObserver((entries) => { entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('aos-animate'), i * 80); obs.unobserve(e.target); } }); }, { threshold: 0.1 });
+        aosEls.forEach(el => obs.observe(el));
+    </script>
+</body>
+
+</html>

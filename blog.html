@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog — thinkBRIGHT Academy</title>
+    <meta name="description"
+        content="Read the thinkBRIGHT Academy blog for parenting tips, study strategies, social-emotional learning insights and child development resources." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        .blog-section {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-bottom: 60px;
+        }
+
+        .blog-featured {
+            margin-bottom: 60px;
+        }
+
+        .blog-feat-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .blog-feat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 80px rgba(123, 47, 190, 0.2);
+        }
+
+        .blog-feat-img {
+            min-height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bfi-orange {
+            background: linear-gradient(135deg, var(--orange), var(--orange-l));
+        }
+
+        .bfi-purple {
+            background: linear-gradient(135deg, var(--purple), var(--purple-l));
+        }
+
+        .bfi-green {
+            background: linear-gradient(135deg, var(--green), var(--green-l));
+        }
+
+        .bfi-dark {
+            background: linear-gradient(135deg, var(--dark), #1E0A3C);
+        }
+
+        .blog-feat-body {
+            background: var(--white);
+            padding: 48px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .feat-tag {
+            display: inline-block;
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--orange);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 16px;
+        }
+
+        .feat-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 16px;
+        }
+
+        .feat-title a {
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .feat-title a:hover {
+            color: var(--orange);
+        }
+
+        .feat-exc {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .feat-meta {
+            font-size: 0.82rem;
+            color: var(--gray);
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        /* Blog CTA */
+        .blog-cta {
+            background: linear-gradient(135deg, var(--dark), #1E0A3C);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            text-align: center;
+        }
+
+        .blog-cta-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .blog-cta-sub {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        /* Blog small img */
+        .blog-img-inner {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        /* Tags filter */
+        .tags-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .tag-btn {
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            border: 2px solid rgba(123, 47, 190, 0.15);
+            color: var(--gray);
+            background: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tag-btn:hover,
+        .tag-btn.active {
+            background: var(--purple);
+            color: var(--white);
+            border-color: var(--purple);
+        }
+
+        @media(max-width:900px) {
+            .blog-feat-card {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-feat-img {
+                min-height: 220px;
+            }
+
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:600px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo"><img src="logo.png" alt="thinkBRIGHT Academy" /></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a><a href="about.html">About Us</a>
+                <a href="programmes.html">Programmes</a><a href="centres.html">Centres</a>
+                <a href="blog.html" class="active">Blog</a><a href="contact.html" class="nav-cta">Enrol Now</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" id="closeMenu">&times;</span>
+        <a href="index.html">Home</a><a href="about.html">About Us</a>
+        <a href="programmes.html">Programmes</a><a href="centres.html">Centres</a>
+        <a href="blog.html">Blog</a><a href="contact.html" class="btn btn-primary">Enrol Now</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="container" style="position:relative;z-index:2">
+            <div class="section-badge" style="display:table;margin:0 auto 16px">Resources &amp; Insights</div>
+            <h1 class="page-hero-title">thinkBRIGHT <span style="color:var(--orange)">Blog</span></h1>
+            <p class="page-hero-sub">Practical tips, expert insights and inspiring stories for parents of young
+                learners.</p>
+            <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span
+                    style="color:rgba(255,255,255,0.6)">Blog</span></div>
+        </div>
+    </section>
+
+    <!-- BLOG SECTION -->
+    <section class="blog-section">
+        <div class="container">
+
+            <!-- Filter Tags -->
+            <div class="tags-filter">
+                <button class="tag-btn active">All Posts</button>
+                <button class="tag-btn">Study Tips</button>
+                <button class="tag-btn">Parenting</button>
+                <button class="tag-btn">SEL</button>
+                <button class="tag-btn">Homework</button>
+                <button class="tag-btn">Holiday Camps</button>
+            </div>
+
+            <!-- Featured Article -->
+            <div class="blog-featured" data-aos>
+                <div class="blog-feat-card">
+                    <div class="blog-feat-img bfi-orange">📚</div>
+                    <div class="blog-feat-body">
+                        <span class="feat-tag">📌 Featured</span>
+                        <h2 class="feat-title"><a href="#">Why Homework Self-Discipline Is the Most Valuable Skill Your
+                                Child Can Learn</a></h2>
+                        <div class="feat-meta">
+                            <span><i class="fas fa-calendar"></i> 15 February 2025</span>
+                            <span><i class="fas fa-clock"></i> 5 min read</span>
+                            <span><i class="fas fa-folder"></i> Study Tips</span>
+                        </div>
+                        <p class="feat-exc">Most parents focus on grades. But the real predictor of long-term academic
+                            success is self-discipline — particularly around homework. Here's how thinkBRIGHT helps
+                            children build that muscle...</p>
+                        <a href="#" class="btn btn-primary" style="font-size:0.88rem;padding:12px 24px">Read Article <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="blog-grid">
+                <div class="blog-card" data-aos>
+                    <div class="blog-img">
+                        <div class="blog-img-inner"
+                            style="background:linear-gradient(135deg,rgba(123,47,190,0.15),rgba(123,47,190,0.05))">🧠
+                        </div>
+                        <span class="blog-tag">SEL</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta"><span><i class="fas fa-calendar"></i> 8 Feb 2025</span><span><i
+                                    class="fas fa-clock"></i> 4 min</span></div>
+                        <div class="blog-title"><a href="#">5 Ways to Build Emotional Resilience in Primary School
+                                Children</a></div>
+                        <p class="blog-exc">Resilience isn't a personality trait — it's a skill. And the primary school
+                            years are the perfect time to nurture it intentionally...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card" data-aos>
+                    <div class="blog-img">
+                        <div class="blog-img-inner"
+                            style="background:linear-gradient(135deg,rgba(140,198,63,0.15),rgba(140,198,63,0.05))">⏱️
+                        </div>
+                        <span class="blog-tag" style="background:var(--green)">Homework</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta"><span><i class="fas fa-calendar"></i> 1 Feb 2025</span><span><i
+                                    class="fas fa-clock"></i> 3 min</span></div>
+                        <div class="blog-title"><a href="#">The Homework Battle Is Real — Here's How to Win It Without
+                                Shouting</a></div>
+                        <p class="blog-exc">If homework time feels like a nightly war in your home, you are not alone.
+                            Here are five proven strategies to make it calmer...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card" data-aos>
+                    <div class="blog-img">
+                        <div class="blog-img-inner"
+                            style="background:linear-gradient(135deg,rgba(255,215,0,0.2),rgba(255,215,0,0.05))">🏕️
+                        </div>
+                        <span class="blog-tag" style="background:#E6A800">Holiday Camps</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta"><span><i class="fas fa-calendar"></i> 22 Jan 2025</span><span><i
+                                    class="fas fa-clock"></i> 3 min</span></div>
+                        <div class="blog-title"><a href="#">Why Holiday Camps Are More Than Just Entertainment for
+                                Kids</a></div>
+                        <p class="blog-exc">A well-designed holiday camp does more than fill the hours — it builds
+                            skills, friendships and confidence in ways classroom learning cannot...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card" data-aos>
+                    <div class="blog-img">
+                        <div class="blog-img-inner"
+                            style="background:linear-gradient(135deg,rgba(255,107,0,0.15),rgba(255,107,0,0.05))">🎓
+                        </div>
+                        <span class="blog-tag">Parenting</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta"><span><i class="fas fa-calendar"></i> 10 Jan 2025</span><span><i
+                                    class="fas fa-clock"></i> 6 min</span></div>
+                        <div class="blog-title"><a href="#">Is After-School Care Just Babysitting? Not At
+                                thinkBRIGHT</a></div>
+                        <p class="blog-exc">There is a huge difference between passive childcare and structured
+                            after-school development. Here's exactly what separates us...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card" data-aos>
+                    <div class="blog-img">
+                        <div class="blog-img-inner"
+                            style="background:linear-gradient(135deg,rgba(123,47,190,0.12),rgba(255,107,0,0.08))">📊
+                        </div>
+                        <span class="blog-tag" style="background:var(--purple)">Study Tips</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta"><span><i class="fas fa-calendar"></i> 3 Jan 2025</span><span><i
+                                    class="fas fa-clock"></i> 4 min</span></div>
+                        <div class="blog-title"><a href="#">How to Help Your Child Study Smarter, Not Just Harder</a>
+                        </div>
+                        <p class="blog-exc">More hours studying doesn't always mean better results. These
+                            research-backed techniques teach children to study with focus and efficiency...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card" data-aos>
+                    <div class="blog-img">
+                        <div class="blog-img-inner"
+                            style="background:linear-gradient(135deg,rgba(140,198,63,0.12),rgba(123,47,190,0.08))">💬
+                        </div>
+                        <span class="blog-tag" style="background:var(--green)">SEL</span>
+                    </div>
+                    <div class="blog-body">
+                        <div class="blog-meta"><span><i class="fas fa-calendar"></i> 20 Dec 2024</span><span><i
+                                    class="fas fa-clock"></i> 5 min</span></div>
+                        <div class="blog-title"><a href="#">Teaching Children to Handle Conflict: A Practical SEL Guide
+                                for Parents</a></div>
+                        <p class="blog-exc">Conflicts between children are a normal part of growing up. What matters is
+                            how we teach them to navigate disagreements with empathy and respect...</p>
+                        <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newsletter CTA -->
+            <div class="blog-cta" data-aos>
+                <h3 class="blog-cta-title">📬 Get Parenting &amp; Learning Tips in Your Inbox</h3>
+                <p class="blog-cta-sub">Join our free newsletter — practical, jargon-free insights delivered monthly.
+                </p>
+                <form style="display:flex;gap:12px;max-width:480px;margin:0 auto" onsubmit="return false">
+                    <input type="email" placeholder="Your email address" class="form-control"
+                        style="border-color:rgba(255,255,255,0.15);background:rgba(255,255,255,0.1);color:var(--white);flex:1" />
+                    <button type="submit" class="btn btn-primary" style="white-space:nowrap">Subscribe</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo"><img src="logo.png" alt="thinkBRIGHT Academy" /></div>
+                    <p class="footer-desc">A skills-based daycare centre for children aged 6–12, building independent,
+                        resilient and emotionally aware learners every afternoon.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/601156552771" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:thinkbrightspace@gmail.com"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i> Home</a>
+                        </li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i> About
+                                Us</a></li>
+                        <li><a href="programmes.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Programmes</a></li>
+                        <li><a href="centres.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Centres</a></li>
+                        <li><a href="blog.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i> Blog</a>
+                        </li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right" style="font-size:.65rem"></i>
+                                Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Recent Posts</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right" style="font-size:.65rem"></i> Why Homework
+                                Self-Discipline Matters</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right" style="font-size:.65rem"></i> 5 Ways to Build
+                                Resilience</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right" style="font-size:.65rem"></i> Study Smarter, Not
+                                Harder</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact-item"><span><i class="fab fa-whatsapp"></i></span><span>011-5655
+                            2771</span></div>
+                    <div class="footer-contact-item"><span><i
+                                class="fas fa-envelope"></i></span><span>thinkbrightspace@gmail.com</span></div>
+                    <div class="footer-contact-item"><span><i class="fas fa-map-marker-alt"></i></span><span>18-1 &amp;
+                            18-2 Jalan Putra Mahkota 7/8E, Putra Heights</span></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 <span>thinkBRIGHT Academy</span>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('hamburger').addEventListener('click', () => { document.getElementById('mobileMenu').classList.add('open'); document.body.style.overflow = 'hidden'; });
+        document.getElementById('closeMenu').addEventListener('click', () => { document.getElementById('mobileMenu').classList.remove('open'); document.body.style.overflow = ''; });
+        const aosEls = document.querySelectorAll('[data-aos]');
+        const obs = new IntersectionObserver((entries) => { entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('aos-animate'), i * 80); obs.unobserve(e.target); } }); }, { threshold: 0.1 });
+        aosEls.forEach(el => obs.observe(el));
+        // Tag filter buttons
+        document.querySelectorAll('.tag-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.tag-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
